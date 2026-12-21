@@ -2,17 +2,17 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#24123f"><meta name="description" content="Ritmo — seu organizador pessoal para uma rotina com mais clareza.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="styles.css"><title>Ritmo — sua central</title>
+<meta name="theme-color" content="#24123f"><meta name="description" content="Ritmo — um sistema de retomada da vida cotidiana.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css">
+<title>Ritmo — seu próximo passo</title>
 </head>
 <body>
 <div class="app-shell">
   <aside class="sidebar">
     <div class="brand"><span class="brand-mark">✦</span><div><b>ritmo</b><small>seu espaço mental</small></div></div>
-    <nav id="nav">
+    <nav id="nav" aria-label="Navegação principal">
       <button class="nav-item active" data-view="today">◷ <span>Meu dia</span></button>
-      <button class="nav-item" data-view="tasks">☷ <span>Tarefas</span></button>
+      <button class="nav-item" data-view="tasks">☷ <span>Atividades</span></button>
       <button class="nav-item" data-view="agenda">▦ <span>Agenda</span></button>
       <button class="nav-item" data-view="habits">↻ <span>Hábitos</span></button>
       <button class="nav-item" data-view="resume">Ⅱ <span>Retomar</span></button>
@@ -23,30 +23,25 @@
   </aside>
   <main class="main">
     <header class="topbar"><div class="mobile-brand">✦ ritmo</div><div class="top-actions"><span id="todayLabel"></span><button class="avatar" id="profileBtn" title="Personalizar seu espaço">✦</button></div></header>
-    <section id="view"></section>
+    <section id="view" aria-live="polite"></section>
   </main>
 </div>
 <nav class="bottom-nav" id="mobileNav" aria-label="Navegação principal">
-  <button class="active" data-view="today"><i>◷</i>Hoje</button>
-  <button data-view="tasks"><i>☷</i>Tarefas</button>
-  <button data-view="agenda"><i>▦</i>Agenda</button>
-  <button data-view="habits"><i>↻</i>Hábitos</button>
-  <button data-view="resume"><i>Ⅱ</i>Retomar</button>
-  <button data-view="memory"><i>◉</i>Memória</button>
+  <button class="active" data-view="today"><i>◷</i>Hoje</button><button data-view="tasks"><i>☷</i>Atividades</button><button data-view="agenda"><i>▦</i>Agenda</button><button data-view="habits"><i>↻</i>Hábitos</button><button data-view="resume"><i>Ⅱ</i>Retomar</button>
 </nav>
 <div class="toast" id="toast" role="status"></div>
-<dialog id="itemDialog">
-<form method="dialog" id="itemForm">
-  <div class="dialog-head"><div><small id="formEyebrow">NOVA ATIVIDADE</small><h2 id="formTitle">Adicionar tarefa</h2></div><button class="icon-btn" value="cancel" aria-label="Fechar">×</button></div>
-  <input type="hidden" id="itemId"><input type="hidden" id="itemType">
+<dialog id="itemDialog"><form method="dialog" id="itemForm">
+  <div class="dialog-head"><div><small id="formEyebrow">NOVA ATIVIDADE</small><h2 id="formTitle">Adicionar atividade</h2></div><button class="icon-btn" value="cancel" aria-label="Fechar">×</button></div>
+  <input type="hidden" id="itemId"><label>Tipo de atividade<select id="itemType"><option value="task">Tarefa</option><option value="habit">Hábito recorrente</option><option value="event">Compromisso na agenda</option></select></label>
   <label>O que você precisa fazer?<input id="itemName" required maxlength="120" placeholder="Ex.: estudar por 20 minutos"></label>
-  <label>Detalhes (opcional)<textarea id="itemNotes" rows="2" placeholder="Onde parei, contexto ou próximo passo..."></textarea></label>
-  <div class="form-grid"><label>Data<input id="itemDate" type="date"></label><label>Horário<input id="itemTime" type="time"></label></div>
-  <div class="form-grid"><label>Prioridade<select id="itemPriority"><option value="normal">Normal</option><option value="high">Alta</option><option value="low">Baixa</option></select></label><label>Duração (min)<input id="itemDuration" type="number" min="5" step="5" placeholder="25"></label></div>
-  <label id="freqWrap" class="hidden">Repetição<select id="itemFrequency"><option value="daily">Todos os dias</option><option value="weekdays">Dias úteis</option><option value="weekly">Uma vez por semana</option></select></label>
+  <label>Contexto ou próximo passo (opcional)<textarea id="itemNotes" rows="2" placeholder="Onde parei? Qual é a próxima ação?"></textarea></label>
+  <div id="taskFields"><div class="form-grid"><label>Data<input id="itemDate" type="date"></label><label>Horário<input id="itemTime" type="time"></label></div>
+  <div class="form-grid"><label>Prioridade<select id="itemPriority"><option value="normal">Normal</option><option value="high">Alta</option><option value="low">Baixa</option></select></label><label>Duração (min)<input id="itemDuration" type="number" min="1" step="1" placeholder="25"></label></div></div>
+  <div id="habitFields" class="hidden"><label>Em quais dias?<div class="weekday-picker"><label><input type="checkbox" name="weekday" value="1"> Seg</label><label><input type="checkbox" name="weekday" value="2"> Ter</label><label><input type="checkbox" name="weekday" value="3"> Qua</label><label><input type="checkbox" name="weekday" value="4"> Qui</label><label><input type="checkbox" name="weekday" value="5"> Sex</label><label><input type="checkbox" name="weekday" value="6"> Sáb</label><label><input type="checkbox" name="weekday" value="0"> Dom</label></div></label><label>Horário habitual<input id="habitTime" type="time"></label></div>
+  <div id="eventFields" class="hidden"><div class="form-grid"><label>Data<input id="eventDate" type="date"></label><label>Horário<input id="eventTime" type="time"></label></div><label>Local (opcional)<input id="eventLocation" maxlength="160" placeholder="Onde será?"></label></div>
   <div class="dialog-actions"><button type="button" class="btn ghost" id="deleteBtn">Excluir</button><span></span><button class="btn primary" value="save">Salvar</button></div>
-</form>
-</dialog>
+</form></dialog>
+<dialog id="unlockDialog"><form id="unlockForm"><div class="dialog-head"><div><small>MODO DESTRAVAR</small><h2>Vamos diminuir o primeiro passo?</h2></div><button type="button" class="icon-btn" id="closeUnlock" aria-label="Fechar">×</button></div><p class="muted" id="unlockTaskName"></p><label>Qual é a menor ação que você consegue fazer agora?<input name="step" maxlength="180" required placeholder="Ex.: abrir o arquivo e ler o primeiro parágrafo"></label><div class="dialog-actions"><span></span><button class="btn primary">Começar por isso</button></div><input type="hidden" name="task"></form></dialog>
+<dialog id="focusDialog"><form method="dialog" id="focusForm"><div class="dialog-head"><div><small>MODO FOCO</small><h2 id="focusTitle">Um passo de cada vez</h2></div><button class="icon-btn" value="cancel" aria-label="Fechar">×</button></div><p class="muted">Escolha um tempo possível. Você pode parar antes, sem perder o que já fez.</p><div class="focus-options"><button type="button" data-minutes="5">5 min</button><button type="button" data-minutes="15">15 min</button><button type="button" data-minutes="25">25 min</button><button type="button" data-minutes="custom">Outro</button></div><label id="customTimeWrap" class="hidden">Minutos<input id="customMinutes" type="number" min="1" max="180" value="10"></label><div class="timer-display" id="timerDisplay">05:00</div><div class="focus-actions"><button type="button" class="btn secondary" id="timerPause">Pausar</button><button type="button" class="btn primary" id="timerStart">Começar</button></div><p class="muted small">O temporizador é um apoio, não uma prova. Ajuste ou encerre quando precisar.</p></form></dialog>
 <script src="app.js"></script>
-<script src="ritmo-enhancements.js"></script>
 </body></html>
