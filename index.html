@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#24123f"><meta name="description" content="Ritmo — seu organizador pessoal para uma rotina com mais clareza.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css"><title>Ritmo — sua central</title>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">✦</span><div><b>ritmo</b><small>seu espaço mental</small></div></div>
+    <nav id="nav">
+      <button class="nav-item active" data-view="today">◷ <span>Meu dia</span></button>
+      <button class="nav-item" data-view="tasks">☷ <span>Tarefas</span></button>
+      <button class="nav-item" data-view="agenda">▦ <span>Agenda</span></button>
+      <button class="nav-item" data-view="habits">↻ <span>Hábitos</span></button>
+      <button class="nav-item" data-view="resume">Ⅱ <span>Onde parei</span></button>
+      <button class="nav-item" data-view="history">✦ <span>Conquistas</span></button>
+      <button class="nav-item" data-view="memory">◉ <span>Memória</span></button>
+    </nav>
+    <div class="side-bottom"><span class="status-dot"></span> Seus dados ficam neste aparelho</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="mobile-brand">✦ ritmo</div><div class="top-actions"><span id="todayLabel"></span><button class="avatar" id="profileBtn" title="Personalizar seu espaço">✦</button></div></header>
+    <section id="view"></section>
+  </main>
+</div>
+<nav class="bottom-nav" id="mobileNav" aria-label="Navegação principal">
+  <button class="active" data-view="today"><i>◷</i>Hoje</button>
+  <button data-view="tasks"><i>☷</i>Tarefas</button>
+  <button data-view="agenda"><i>▦</i>Agenda</button>
+  <button data-view="habits"><i>↻</i>Hábitos</button>
+  <button data-view="resume"><i>Ⅱ</i>Retomar</button>
+  <button data-view="memory"><i>◉</i>Memória</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="itemDialog">
+<form method="dialog" id="itemForm">
+  <div class="dialog-head"><div><small id="formEyebrow">NOVA ATIVIDADE</small><h2 id="formTitle">Adicionar tarefa</h2></div><button class="icon-btn" value="cancel" aria-label="Fechar">×</button></div>
+  <input type="hidden" id="itemId"><input type="hidden" id="itemType">
+  <label>O que você precisa fazer?<input id="itemName" required maxlength="120" placeholder="Ex.: estudar por 20 minutos"></label>
+  <label>Detalhes (opcional)<textarea id="itemNotes" rows="2" placeholder="Onde parei, contexto ou próximo passo..."></textarea></label>
+  <div class="form-grid"><label>Data<input id="itemDate" type="date"></label><label>Horário<input id="itemTime" type="time"></label></div>
+  <div class="form-grid"><label>Prioridade<select id="itemPriority"><option value="normal">Normal</option><option value="high">Alta</option><option value="low">Baixa</option></select></label><label>Duração (min)<input id="itemDuration" type="number" min="5" step="5" placeholder="25"></label></div>
+  <label id="freqWrap" class="hidden">Repetição<select id="itemFrequency"><option value="daily">Todos os dias</option><option value="weekdays">Dias úteis</option><option value="weekly">Uma vez por semana</option></select></label>
+  <div class="dialog-actions"><button type="button" class="btn ghost" id="deleteBtn">Excluir</button><span></span><button class="btn primary" value="save">Salvar</button></div>
+</form>
+</dialog>
+<script src="app.js"></script>
+</body></html>

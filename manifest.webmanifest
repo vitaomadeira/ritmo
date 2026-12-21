@@ -1,0 +1,17 @@
+{
+  "name": "Ritmo — sua central pessoal",
+  "short_name": "Ritmo",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f5fa",
+  "theme_color": "#24123f",
+  "description": "Organização pessoal com mais clareza e menos sobrecarga.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
